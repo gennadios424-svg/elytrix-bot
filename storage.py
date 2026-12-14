@@ -1,4 +1,4 @@
-"""Small async SQLite layer; settings and giveaways survive restarts."""
+"""Small async SQLite layer; settings, giveaways and donations survive restarts."""
 from __future__ import annotations
 
 import aiosqlite
@@ -29,6 +29,16 @@ async def initialize() -> None:
             message_id INTEGER NOT NULL,
             user_id INTEGER NOT NULL,
             PRIMARY KEY (message_id, user_id)
+        );
+        CREATE TABLE IF NOT EXISTS donations (
+            guild_id INTEGER NOT NULL,
+            user_label TEXT NOT NULL,
+            amount_cents INTEGER NOT NULL,
+            created_at INTEGER NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS donation_totals (
+            guild_id INTEGER PRIMARY KEY,
+            total_cents INTEGER NOT NULL DEFAULT 0
         );
         """)
         await db.commit()
