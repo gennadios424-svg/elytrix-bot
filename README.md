@@ -1,51 +1,33 @@
 # ELYTRIX Bot
-
-<p align="center">
-  <img src="assets/elytrix-banner.svg" alt="ELYTRIX SMP banner" width="100%">
-</p>
-
-A clean, persistent Discord companion for ELYTRIX SMP, built with Python and discord.py.
+A polished Discord companion for ELYTRIX SMP.
 
 ## Features
-- Consistent blue ELYTRIX embeds, custom banner artwork source, thumbnails and branded footers.
-- `/keyall`: role-restricted countdown announcement in the channel where it is invoked, with a Discord live timestamp and optional bonus copy.
-- `/giveaway`: persistent button-entry giveaways backed by SQLite; entries and active giveaways survive bot restarts.
-- `/welcome setup`: choose the welcome channel; automatic member welcome embeds are sent there.
-- `/welcome test`: privately preview the welcome design.
-- `/serverinfo`: Minecraft Java status lookup and persistent admin toggle.
-- Centralized role checks, structured logging, and private configuration.
+- Branded welcome, giveaway, donation and update embeds.
+- `/keyall` countdown; `/giveaway` persistent button giveaway.
+- `/welcome setup` and `/welcome test`.
+- `/donate show` displays the €50 goal; `/donate add amount member` records received contributions and updates the bar.
+- `/updates info significant` publishes regular or major announcements. Major updates ping @everyone.
+- `/mediainfo` shows private TikTok targets: 1,000 views, 125 followers, 5–10 average live viewers.
+- `/serverinfo` and `/mediainfo` are owner/admin-only.
+- `/rules` and `/help` are public.
+
+## Access
+| Commands | Access |
+|---|---|
+| `/help`, `/rules`, `/donate show`, `/giveaway` | Everyone (giveaway creation is staff-only) |
+| `/keyall`, `/updates`, `/donate add` | Staff |
+| `/welcome setup`, `/welcome test`, `/serverinfo`, `/serverinfo_toggle`, `/mediainfo` | Owner/admin |
+
+## Donation tracking
+The goal starts at €50. Example: `/donate add amount:5 member:Steve`. The bot only records donations entered by staff; it does not process payments. Only record confirmed contributions.
 
 ## Setup
-1. Install Python 3.10 or newer.
-2. Copy `.env.example` to a new file named `.env`.
-3. Put your Discord bot token in `.env`. Never commit or share that file.
-4. In the Discord Developer Portal, enable the **Server Members Intent** for the bot.
-5. Install dependencies: `py -m pip install -r requirements.txt`.
-6. Start the bot: `py bot.py`.
+1. Use Python 3.10+ (Python 3.12 recommended for hosting).
+2. Copy `.env.example` to `.env` and add your Discord bot token.
+3. Enable **Server Members Intent** in the Discord Developer Portal.
+4. Install: `py -m pip install -r requirements.txt`.
+5. Start: `py bot.py`.
 
-The bot needs View Channels, Send Messages, Embed Links, Read Message History, and Use Application Commands. It needs permission to mention @everyone in channels where staff use `/keyall`.
+Required permissions: View Channels, Send Messages, Embed Links, Read Message History and Use Application Commands. Allow @everyone mentions only in channels where staff use keyall/major updates.
 
-## Commands
-
-| Command | Access | Purpose |
-|---|---|---|
-| `/keyall duration unit bonus` | Configured staff roles | Publishes a countdown in the current channel |
-| `/giveaway prize duration_minutes winners` | Configured staff roles | Starts a persistent giveaway in the current channel |
-| `/welcome setup channel` | Owner/admin roles | Sets the welcome channel |
-| `/welcome test` | Owner/admin roles | Privately previews the welcome embed |
-| `/serverinfo` | Everyone | Shows server details and live Java status |
-| `/serverinfo_toggle enabled` | Owner/admin roles | Enables or disables server info |
-
-Staff and admin role IDs are configured in `.env.example`. Edit them if your server roles change. Slash commands are synced directly to the configured ELYTRIX guild.
-
-## Security
-- Keep `.env`, the SQLite database, and logs private.
-- If a token has ever been uploaded or shared, reset it in the Discord Developer Portal.
-- The repository intentionally contains no bot token.
-- SQLite data is stored in `elytrix.sqlite3` in the working directory.
-
-## Notes
-- Tickets and application workflows are intentionally not loaded yet.
-- Set `BRAND_BANNER_URL` to a publicly accessible PNG or JPG if you want the banner shown inside Discord embeds.
-- `STORE_URL` is optional and appears only when configured.
-- Automated checks run on pushes and pull requests.
+Keep `.env`, the SQLite database and logs private. Reset any token ever shared or uploaded.
