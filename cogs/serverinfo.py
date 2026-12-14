@@ -14,68 +14,33 @@ class ServerInfo(commands.Cog):
     def __init__(self, bot: commands.Bot):
         self.bot = bot
 
-    @app_commands.command(
-        name="serverinfo", description="Show ELYTRIX SMP details and live Java status."
-    )
+    @app_commands.command(name="serverinfo", description="Staff-only live Minecraft server information.")
     @app_commands.guild_only()
     async def serverinfo(self, interaction: discord.Interaction):
+        if not admin_check(interaction):
+            return await interaction.response.send_message("This information is reserved for the owner/admin team.", ephemeral=True)
         enabled = await get_setting(interaction.guild_id, "serverinfo_enabled", 1)
         if not enabled:
-            return await interaction.response.send_message(
-                "Server information commands are currently disabled.",
-                ephemeral=True,
-            )
-
-        await interaction.response.defer()
-        embed = branded_embed(
-            "🌐  ELYTRIX SMP", "Your next adventure starts here."
-        )
-        embed.add_field(name="IP", value=f"`{MC_HOST}`", inline=True)
+            return await interaction.response.send_message("Server information is currently disabled.", ephemeral=True)
+        await interaction.response.defer(ephemeral=True)
+        embed = branded_embed("🌐  ELYTRIX SMP · OPERATIONS", "Private server information for the management team.")
+        embed.add_field(name="SERVER ADDRESS", value=f"`{MC_HOST}`", inline=True)
         embed.add_field(name="PORT", value=f"`{MC_PORT}`", inline=True)
         embed.add_field(name="VERSION", value=f"`{MC_VERSION}`", inline=True)
-
         try:
-            server = JavaServer.lookup(f"{MC_HOST}:{MC_PORT}")
-            status = await server.async_status()
-            embed.add_field(
-                name="LIVE JAVA STATUS",
-                value=(
-                    f"🟢 Online\n"
-                    f"**Players:** {status.players.online}/{status.players.max}"
-                ),
-                inline=False,
-            )
+            status = await JavaServer.lookup(f"{MC_HOST}:{MC_PORT}").async_status()
+            embed.add_field(name="LIVE JAVA STATUS", value=f"🟢 Online\n**Players:** {status.players.online}/{status.players.max}", inline=False)
         except Exception:
-            embed.add_field(
-                name="LIVE JAVA STATUS",
-                value="⚪ Status unavailable right now. Please try again later.",
-                inline=False,
-            )
+            embed.add_field(name="LIVE JAVA STATUS", value="⚪ Status unavailable. Try again later.", inline=False)
+        await interaction.followup.send(embed=embed, ephemeral=True)
 
-        await interaction.followup.send(embed=embed)
-
-    @app_commands.command(
-        name="serverinfo_toggle",
-        description="Enable or disable the public /serverinfo command.",
-    )
+    @app_commands.command(name="serverinfo_toggle", description="Enable or disable staff server information.")
     @app_commands.guild_only()
-    @app_commands.describe(enabled="Whether /serverinfo should be available")
-    async def serverinfo_toggle(
-        self, interaction: discord.Interaction, enabled: bool
-    ):
+    async def serverinfo_toggle(self, interaction: discord.Interaction, enabled: bool):
         if not admin_check(interaction):
-            return await interaction.response.send_message(
-                "Only owner/admin roles can change this setting.",
-                ephemeral=True,
-            )
-
-        await set_setting(
-            interaction.guild_id, "serverinfo_enabled", int(enabled)
-        )
-        state = "enabled" if enabled else "disabled"
-        await interaction.response.send_message(
-            f"/serverinfo is now **{state}**.", ephemeral=True
-        )
+            return await interaction.response.send_message("Only the owner/admin team can change this setting.", ephemeral=True)
+        await set_setting(interaction.guild_id, "serverinfo_enabled", int(enabled))
+        await interaction.response.send_message(f"Staff server information is now **{'enabled' if enabled else 'disabled'}**.", ephemeral=True)
 
 
 async def setup(bot: commands.Bot):
