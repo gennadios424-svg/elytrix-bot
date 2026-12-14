@@ -21,7 +21,7 @@ def branded_embed(title: str, description: str = "", *, colour: discord.Colour =
 def set_art(embed: discord.Embed, name: str) -> discord.Embed:
     # Discord can display the hosted artwork as the large embed image.
     if not BRAND_BANNER_URL:
-        embed.set_image(url=f"{RAW_ASSETS}/{name}.png")
+        embed.set_image(url=f"{RAW_ASSETS}/{name}.svg")
     return embed
 
 
