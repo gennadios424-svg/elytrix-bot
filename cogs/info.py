@@ -3,7 +3,7 @@ import time, aiosqlite, discord
 from discord import app_commands
 from discord.ext import commands
 from storage import DB_PATH
-from cogs.common import branded_embed, admin_check, staff_check
+from cogs.common import branded_embed, admin_check, staff_check, set_art
 GOAL=5000
 def bar(n):
     f=min(18,round(min(n/GOAL,1)*18)); return "🟦"*f+"⬛"*(18-f)
@@ -35,6 +35,7 @@ class Information(commands.Cog):
         e.add_field(name="FUNDING PROGRESS",value=f"**€{total/100:.2f} / €50.00** · **{pct}%**\n{bar(total)}",inline=False)
         e.add_field(name="✦ DONATORS",value="\n".join(f"**{x}.** {discord.utils.escape_markdown(n)} — €{v/100:.2f}" for x,(n,v) in enumerate(donors,1)) if donors else "Be the first to support ELYTRIX. 💙",inline=False)
         e.set_footer(text="ELYTRIX SMP  •  Thank you for supporting the community")
+        set_art(e,"donate-banner")
         await i.response.send_message(embed=e)
     @donate.command(name="add",description="Record a received donation and thank the supporter.")
     @app_commands.guild_only()
