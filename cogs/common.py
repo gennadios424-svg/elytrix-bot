@@ -7,13 +7,21 @@ from config import (
 )
 
 BLUE = discord.Colour.from_rgb(44, 119, 255)
+RAW_ASSETS = "https://raw.githubusercontent.com/gennadios424-svg/elytrix-bot/main/assets"
 
 
 def branded_embed(title: str, description: str = "", *, colour: discord.Colour = BLUE) -> discord.Embed:
     embed = discord.Embed(title=title, description=description, colour=colour)
-    embed.set_footer(text="ELYTRIX SMP  •  Java & Bedrock")
+    embed.set_footer(text="✦ ELYTRIX SMP  •  JAVA + BEDROCK  •  PLAY YOUR STORY")
     if BRAND_BANNER_URL:
         embed.set_image(url=BRAND_BANNER_URL)
+    return embed
+
+
+def set_art(embed: discord.Embed, name: str) -> discord.Embed:
+    # Discord can display the hosted artwork as the large embed image.
+    if not BRAND_BANNER_URL:
+        embed.set_image(url=f"{RAW_ASSETS}/{name}.png")
     return embed
 
 
@@ -30,8 +38,8 @@ def admin_check(interaction: discord.Interaction) -> bool:
 
 
 def add_server_fields(embed: discord.Embed) -> None:
-    embed.add_field(name="SERVER IP", value=f"`{MC_HOST}`", inline=True)
-    embed.add_field(name="PORT", value=f"`{MC_PORT}`", inline=True)
-    embed.add_field(name="VERSION", value=f"`{MC_VERSION}`", inline=True)
+    embed.add_field(name="🌐 SERVER ADDRESS", value=f"`{MC_HOST}`", inline=True)
+    embed.add_field(name="🔌 PORT", value=f"`{MC_PORT}`", inline=True)
+    embed.add_field(name="⚙️ VERSION", value=f"`{MC_VERSION}`", inline=True)
     if STORE_URL:
-        embed.add_field(name="STORE", value=f"[Visit the store]({STORE_URL})", inline=False)
+        embed.add_field(name="🛒 STORE", value=f"[Explore the store]({STORE_URL})", inline=False)
